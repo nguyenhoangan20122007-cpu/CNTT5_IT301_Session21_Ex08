@@ -7,11 +7,13 @@ def build_prefix(revenue):
 
 
 def period_total(prefix, first_day, last_day):
+    # [DA SUA LOI 1] Dùng prefix[last_day] - prefix[first_day - 1] để lấy đủ cả ngày đầu và ngày cuối.
     # Tổng doanh thu từ ngày first_day đến hết ngày last_day; ngày đếm từ 1.
     return prefix[last_day] - prefix[first_day - 1]
 
 
 def answer_all(revenue, queries):
+    # [DA SUA LOI 2] Dựng mảng cộng dồn đúng một lần, bên ngoài vòng lặp xử lý câu hỏi.
     # List dòng trả lời cho từng (first_day, last_day).
     prefix = build_prefix(revenue)
     lines = []
